@@ -1,0 +1,5 @@
+outs:
+- md5: 17aed2c28fd45e3da4e839f8090d3adf
+  size: 933888
+  hash: md5
+  path: flight.db

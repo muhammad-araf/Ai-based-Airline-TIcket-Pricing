@@ -1,0 +1,5 @@
+outs:
+- md5: 5c5e701cbc4c21bfa8e394956b8c6c1e
+  size: 75840
+  hash: md5
+  path: backtest_results.csv

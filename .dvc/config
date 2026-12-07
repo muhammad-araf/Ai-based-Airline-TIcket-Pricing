@@ -1,0 +1,4 @@
+[core]
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/Muneebkhan1457/Ai-based-Airline-TIcket-Pricing.dvc

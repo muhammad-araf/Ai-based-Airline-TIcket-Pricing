@@ -1,0 +1,102 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.env
+.env.*
+!.env.example
+.myenv/
+myenv/
+.venv/
+venv/
+
+# Secrets and local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+kaggle.json
+credentials.json
+token.json
+secrets.json
+secret.json
+.streamlit/secrets.toml
+*.local
+*.local.*
+
+# Jupyter / notebooks
+*.ipynb_checkpoints
+
+# OS/editor noise
+.DS_Store
+*.log
+Thumbs.db
+
+# Local runtime/cache artifacts
+.agents/
+.codex/
+.uv-cache/
+.tmp/
+tmp/
+cache/
+logs/
+output/
+outputs/
+artifacts/
+downloads/
+backtest/backtest_results.csv
+*.tmp
+*.bak
+
+# Databases and local persistence
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+Data_load/flight.db
+
+# Large data files (tracked via DVC)
+Data_load/raw/
+Data_load/internal/generated/
+Data_load/flights.csv
+data/raw/
+data/processed/
+models/*.pkl
+models/*.joblib
+models/*.model
+models/*.onnx
+models/training_dataset.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+FULL_CODE_DUMP.md
+
+# Internal dev/handoff docs (not for public repo)
+AGENT_HANDOFF.md
+CLOUD_MIGRATION_ROADMAP.md
+
+# UV lock file (large, auto-generated)
+uv.lock
+
+# IDE / Editor configuration
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+mlruns/
