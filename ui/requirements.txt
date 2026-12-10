@@ -1,0 +1,12 @@
+# Streamlit Community Cloud requirements (slim, in-process mode).
+# Kept identical to ../requirements.txt -- Streamlit Cloud looks for a
+# requirements file next to the app entrypoint first, then at repo root.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+xgboost==3.4.1
+joblib==1.6.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-dotenv==1.2.4

@@ -1,0 +1,15 @@
+# Streamlit Community Cloud requirements (slim, in-process mode).
+# The cloud app runs ui/app.py with pricing_engine/engine.py in the same
+# process -- no FastAPI/MLflow needed. Pinned to the exact versions the
+# model was trained/verified with (same pins as requirements-deploy.txt).
+# Full local/API dependency set: requirements-full.txt
+# Docker/Render set: requirements-deploy.txt
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+xgboost==3.4.1
+joblib==1.6.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-dotenv==1.2.4
