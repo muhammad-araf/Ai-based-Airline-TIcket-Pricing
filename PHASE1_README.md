@@ -15,6 +15,8 @@
 > from the public Kaggle source using the steps below — the pipeline is
 > fully reproducible from the submitted code.
 
+> **Attribution:** This submission is based on an existing open-source dynamic-pricing project, adapted and documented by our group for Assignment 2 Phase 1 (dataset preparation, analysis, and submission packaging).
+
 ## What is in this ZIP
 
 | Folder | Contents |
