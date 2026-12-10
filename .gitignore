@@ -66,9 +66,11 @@ backtest/backtest_results.csv
 *.db-shm
 *.db-wal
 Data_load/flight.db
+!Data_load/flight.db
 
 # Large data files (tracked via DVC)
-Data_load/raw/
+Data_load/raw/*
+!Data_load/raw/*.json
 Data_load/internal/generated/
 Data_load/flights.csv
 data/raw/
@@ -78,6 +80,9 @@ models/*.joblib
 models/*.model
 models/*.onnx
 models/training_dataset.csv
+!models/training_dataset.csv
+!models/demand_model.pkl
+!models/feature_columns.pkl
 *.parquet
 *.feather
 *.h5
@@ -100,3 +105,8 @@ uv.lock
 *.sln
 *.swp
 mlruns/
+
+# Deploy-prep local artifacts
+.venv-deploy/
+local_temp_model/
+mlflow_local.db

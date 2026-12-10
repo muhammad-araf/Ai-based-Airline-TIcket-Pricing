@@ -1,0 +1,47 @@
+{
+  "scraped_date": "2026-12-10",
+  "search_date": "2026-12-24",
+  "source": "https://www.sastaticket.pk (MOCKED)",
+  "routes": {
+    "KHI-LHE": [
+      {
+        "airline": "Serene Air",
+        "price_pkr": 15800.0
+      },
+      {
+        "airline": "Air Sial",
+        "price_pkr": 15500.0
+      },
+      {
+        "airline": "PIA",
+        "price_pkr": 15500.0
+      },
+      {
+        "airline": "PIA",
+        "price_pkr": 14200.0
+      }
+    ],
+    "KHI-ISB": [
+      {
+        "airline": "Fly Jinnah",
+        "price_pkr": 22000.0
+      },
+      {
+        "airline": "Air Sial",
+        "price_pkr": 18600.0
+      },
+      {
+        "airline": "Serene Air",
+        "price_pkr": 18200.0
+      },
+      {
+        "airline": "Fly Jinnah",
+        "price_pkr": 22300.0
+      },
+      {
+        "airline": "Airblue",
+        "price_pkr": 22600.0
+      }
+    ]
+  }
+}
