@@ -1,6 +1,10 @@
 #!/bin/sh
-# Start FastAPI (internal :8000), wait for health, then Streamlit on :7860.
+# Start FastAPI (internal :8000), wait for health, then Streamlit.
+# Streamlit binds $PORT when the host provides one (Render), else 7860
+# (Hugging Face Spaces / local Docker default).
 set -e
+
+STREAMLIT_PORT="${PORT:-7860}"
 
 python -m uvicorn api.main:app --host 127.0.0.1 --port 8000 &
 API_PID=$!
@@ -18,6 +22,6 @@ done
 
 exec streamlit run ui/app.py \
   --server.address 0.0.0.0 \
-  --server.port 7860 \
+  --server.port "$STREAMLIT_PORT" \
   --server.headless true \
   --browser.gatherUsageStats false

@@ -1,0 +1,16 @@
+# Render free-tier fallback deployment (Docker web service).
+# Uses the repo Dockerfile: FastAPI on :8000 (internal) + Streamlit on
+# $PORT (Render injects PORT; start.sh binds Streamlit to it).
+# Deploy: render.com -> New -> Blueprint -> connect this repo.
+services:
+  - type: web
+    name: pia-dynamic-pricing
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: MLFLOW_TRACKING_URI
+        value: sqlite:////tmp/mlflow.db
+      - key: API_URL
+        value: http://127.0.0.1:8000
