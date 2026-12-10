@@ -1,3 +1,13 @@
+---
+title: PIA AI Dynamic Ticket Pricing
+emoji: ✈️
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # PIA AI Dynamic Ticket Pricing — Assignment 2 Phase 1
 
 **Group:** Muhammad Araf (F24CSC039) · Iman Riaz (F24CSC043) · Mayur Shahani (F24CSC031) — Salim Habib University
