@@ -1,6 +1,13 @@
+# PIA AI Dynamic Ticket Pricing — Assignment 2 Phase 1
+
+**Group:** Muhammad Araf (F24CSC039) · Iman Riaz (F24CSC043) · Mayur Shahani (F24CSC031) — Salim Habib University
+
+**Submission guide:** see [PHASE1_README.md](PHASE1_README.md) for dataset, run steps and phase status.
+
+---
+
 # ?? PIA AI Dynamic Ticket Pricing � Revenue Management System
 
-[![Build & Deploy to EC2](https://github.com/Muneebkhan1457/Ai-based-Airline-TIcket-Pricing/actions/workflows/deploy.yml/badge.svg)](https://github.com/Muneebkhan1457/Ai-based-Airline-TIcket-Pricing/actions/workflows/deploy.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.114-green?logo=fastapi)
 ![LightGBM](https://img.shields.io/badge/LightGBM-4.7-orange)
@@ -14,7 +21,7 @@
 
 A **production-grade, AI-powered dynamic ticket pricing system** built for Pakistan International Airlines (PIA). The system uses a trained **LightGBM machine learning model** to recommend revenue-maximizing ticket prices in real time, adjusting automatically to live market signals every 6 hours � with zero manual intervention.
 
-> ?? *This is a personal portfolio project built to demonstrate end-to-end MLOps capabilities. Not officially affiliated with PIA.*
+> ?? *Assignment 2 Phase 1 submission by Muhammad Araf (F24CSC039), Iman Riaz (F24CSC043) and Mayur Shahani (F24CSC031), Salim Habib University. Based on an existing open-source dynamic-pricing project (see Original Author below), adapted and documented by our group. Not officially affiliated with PIA.*
 
 ---
 
@@ -129,7 +136,7 @@ AI-Dynamic-Ticket-Pricing/
 
 ### 1. Clone & Setup
 ```bash
-git clone https://github.com/Muneebkhan1457/Ai-based-Airline-TIcket-Pricing.git
+git clone https://github.com/muhammad-araf/Ai-based-Airline-TIcket-Pricing.git
 cd Ai-based-Airline-TIcket-Pricing
 
 cp .env.example .env
@@ -266,7 +273,7 @@ git push ? GitHub Actions
 
 ## ?? Author
 
-**Muneeb Khan**
+**Original project author: Muneeb Khan**
 - GitHub: [@Muneebkhan1457](https://github.com/Muneebkhan1457)
 - LinkedIn: [linkedin.com/in/muneeb-khan](https://www.linkedin.com/in/muneeb-khan)
 
