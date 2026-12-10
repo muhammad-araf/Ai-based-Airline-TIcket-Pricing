@@ -1,41 +1,82 @@
-# Free Demo Deployment — Hugging Face Spaces
+# Free Demo Deployment — Streamlit Community Cloud (primary)
 
-Live demo of the PIA AI Dynamic Ticket Pricing project: FastAPI +
-Streamlit in one free Docker Space. No card needed.
+Live demo of the PIA AI Dynamic Ticket Pricing project, deployed free
+on **Streamlit Community Cloud**. No card needed.
+
+> **Why not Hugging Face?** Hugging Face Docker Spaces now require a
+> paid PRO plan ($9/month). Streamlit Community Cloud is free and
+> deploys straight from this GitHub repo, so it is the primary route.
+> A Render free-tier fallback is included below.
 
 ## What runs where
 
-- **Streamlit cockpit** on port 7860 (the public page you open)
-- **FastAPI** on port 8000 inside the same container (UI talks to it)
-- Trained model `models/demand_model.pkl` + demo database
-  `Data_load/flight.db` are committed in this repo so the Space
-  builds with everything included.
+- **Streamlit cockpit** (`ui/app.py`) is the public page you open.
+- On Streamlit Cloud there is no separate API server, so the UI runs
+  in **in-process mode**: it imports `pricing_engine/engine.py` and
+  computes recommendations directly from the committed trained model
+  (`models/demand_model.pkl`) + demo database (`Data_load/flight.db`).
+  The engine mirrors the FastAPI logic exactly (same feature
+  building, guardrails and grid-search optimizer), so numbers are
+  identical to the API path — verified: KHI-LHE Economy →
+  **PKR 16,195**, expected revenue PKR 1,368,623, demand 46.9%.
+- Locally / in Docker the same UI still uses the FastAPI backend when
+  it is reachable (auto-detected; force with `PRICING_MODE=api` or
+  `PRICING_MODE=local`).
 
-## Deploy it yourself (about 3 minutes)
+## Deploy on Streamlit Community Cloud (about 3 minutes)
 
-1. Create a free account at https://huggingface.co/join
-2. Go to https://huggingface.co/new-space → name it
-   `pia-dynamic-pricing` → SDK: **Docker** → Visibility: Public →
-   Create Space.
-3. On the Space page choose **"Import from GitHub"** (or Settings →
-   connect the repo) and select
-   `muhammad-araf/Ai-based-Airline-TIcket-Pricing`. Hugging Face
-   builds the `Dockerfile` automatically.
-4. Wait for the build (first build takes a few minutes), then open
-   your Space URL:
-   `https://huggingface.co/spaces/<your-username>/pia-dynamic-pricing`
+1. Go to https://share.streamlit.io and **sign in with GitHub**
+   (authorize Streamlit Cloud to read your repositories).
+2. Click **"Create app"** (or "New app") → **"Deploy a public app
+   from GitHub"**.
+3. Fill in:
+   - **Repository:** `muhammad-araf/Ai-based-Airline-TIcket-Pricing`
+   - **Branch:** `main`
+   - **Main file path:** `ui/app.py`
+   - **App URL (optional):** pick a name, e.g. `pia-dynamic-pricing`
+4. Click **Deploy**. First build takes a few minutes (it installs
+   `requirements.txt` + `packages.txt` from this repo).
+5. Open your app: `https://<app-name>.streamlit.app`
 
-Direct app URL pattern: `https://<your-username>-pia-dynamic-pricing.hf.space`
+Every later push to `main` redeploys automatically.
 
 ## Free-tier behaviour (honest limits)
 
-- Free CPU Spaces **sleep after inactivity**; the first visit after
-  sleep takes ~30–60 seconds to wake up. That is normal.
+- **Streamlit Cloud:** the app **sleeps after inactivity**; the first
+  visit after sleep shows a "waking up" screen for ~30–60 seconds.
+  Resources are modest (~1 GB RAM) — plenty for this demo.
 - The demo database resets to the committed snapshot on restart
   (batch price history written during a session is temporary).
-- "Trigger Manual ETL Refresh" re-runs the fuel/FX scrapers live;
-  competitor fares come from the project's mock simulator (see
-  honesty notes below).
+- "Trigger Manual ETL Refresh" needs the full local/API dependency
+  set; on the slim cloud install it reports that plainly instead of
+  faking a refresh. The demo uses the committed market-signals
+  snapshot; competitor fares come from the project's mock simulator
+  (see honesty notes below).
+
+## Fallback: Render free tier (Docker)
+
+`render.yaml` + the repo `Dockerfile` run FastAPI (:8000, internal) +
+Streamlit (on Render's `$PORT`) in one free Docker web service.
+
+1. Go to https://render.com → sign in with GitHub.
+2. **New → Blueprint** → connect
+   `muhammad-araf/Ai-based-Airline-TIcket-Pricing` → Apply.
+3. Open the service URL Render gives you
+   (`https://pia-dynamic-pricing.onrender.com` pattern).
+
+Render free services **spin down after inactivity**; first visit
+after spin-down takes ~50 seconds. No card required for the free
+plan.
+
+## Requirements files (which is which)
+
+- `requirements.txt` (root + `ui/`) — slim Streamlit Cloud set
+  (in-process mode: streamlit, pandas, numpy, scikit-learn, xgboost…).
+- `requirements-deploy.txt` — Docker/Render set (adds FastAPI,
+  uvicorn, MLflow).
+- `requirements-full.txt` — full local development set.
+- `packages.txt` — system packages for Streamlit Cloud (`libgomp1`,
+  needed by XGBoost).
 
 ## Model in this demo (measured, reproducible)
 
@@ -56,7 +97,8 @@ Trained 2026-12-10 with the project's own pipeline
 - Verified locally before deploy: `/health` ok, API tests 9/9,
   KHI-LHE Economy (10 days out, 90/180 seats) → recommended
   **PKR 16,195**, expected revenue PKR 1,368,623, predicted
-  demand 46.9%.
+  demand 46.9% — identical via FastAPI and via the in-process
+  engine (16,194.84 raw in both paths).
 
 ## Honesty notes
 
