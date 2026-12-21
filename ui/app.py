@@ -360,6 +360,47 @@ with tab2:
 # Tab 3: Market Signal Monitor
 # ---------------------------------------------------------------------------
 with tab3:
-    st.subheader("Market Signals & Autopilot Log")
-    st.caption("Recent market signal updates (fuel, FX, competitor prices) retrieved from the database.")
+    st.subheader("Market Signals — Live")
+    from live_signals import fetch_live_signals
+
+    @st.cache_data(ttl=900, show_spinner="Fetching live market signals...")
+    def _live():
+        return fetch_live_signals()
+
+    c1, c2 = st.columns([3, 1])
+    with c2:
+        if st.button("🔄 Refresh live data now"):
+            _live.clear()
+            st.rerun()
+    live = _live()
+    with c1:
+        st.caption(f"Fetched at {live['fetched_at']} · auto-refreshes every 15 minutes · "
+                   "USD/PKR and fuel prices are fetched live from public sources.")
+    if live["errors"]:
+        st.warning("⚠️ Live fetch failed for: " + "; ".join(live["errors"]) +
+                   " — showing what could be fetched; do not present missing values as live.")
+    cols = st.columns(len(live["rows"]) or 1)
+    for col, row in zip(cols, live["rows"]):
+        val = f"{row['value']:,.2f}" if isinstance(row["value"], (int, float)) else str(row["value"])
+        col.metric(row["signal"], val, help=f"{row['unit']} · {row['source']} · {row['source_date']}")
+        col.caption(f"{row['status']} · {row['unit']}\n{row['source']}\n{row['source_date']}")
+    st.divider()
+    st.subheader("Competitor fares — simulated snapshot (not live)")
+    st.caption("No free live airline-fare API exists, so competitor fares below are the last "
+               "simulated snapshot from the database, labelled honestly. Edit a fare to "
+               "override it for this session.")
+    try:
+        sig = fetch_signals_history()
+        comp = [s for s in sig if str(s.get("signal_type", "")).startswith("competitor")]
+        if comp:
+            edited = st.data_editor(
+                [{"Route": s.get("route"), "Signal": s.get("signal_type"),
+                  "Fare (PKR)": s.get("value"), "Snapshot date": s.get("recorded_date"),
+                  "Status": "SIMULATED"} for s in comp],
+                hide_index=True, use_container_width=True, key="comp_editor")
+            st.caption(f"{len(edited)} competitor fares · snapshot, not real-time.")
+    except Exception as e:
+        st.warning(f"Competitor snapshot unavailable: {e}")
+    st.divider()
+    st.subheader("Autopilot Log (database history)")
     render_signals_history_table()
